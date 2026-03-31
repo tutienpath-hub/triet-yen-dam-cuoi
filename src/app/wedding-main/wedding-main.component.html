@@ -1,0 +1,285 @@
+<div class="relative z-10">
+    <div
+        class="openLeft absolute top-0 z-2 h-screen w-1/2 bg-[url('/letter-background.webp')] bg-cover shadow-xl/30"></div>
+    <div
+        class="openRight absolute top-0 right-0 z-1 h-screen w-2/3 bg-[url('/letter-background.webp')] bg-cover"></div>
+</div>
+
+<div class="fixed top-4 right-4 z-9">
+    <audio
+        class="hidden"
+        #audioPlayer
+        src="themeSong.mp3"
+        preload="none"
+        loop></audio>
+    <svg
+        viewBox="0 0 60 60"
+        width="60"
+        height="60"
+        [class.circle-text-spin]="isSpinning"
+        class="circle-text-svg select-none">
+        <defs>
+            <path
+                id="circlePath"
+                d="M 30, 30
+                       m -24, 0
+                       a 24,24 0 1,1 48,0
+                       a 24,24 0 1,1 -48,0" />
+        </defs>
+        <text
+            font-size="5"
+            fill="#b77b3b"
+            font-family="cursive">
+            <textPath
+                xlink:href="#circlePath"
+                startOffset="0%">
+                Triết & Yến • Triết & Yến • Triết & Yến • Triết & Yến • Triết & Yến •
+            </textPath>
+        </text>
+    </svg>
+    <button
+        (click)="isSpinning = !isSpinning"
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-amber-300 transition"
+        style="outline: none; border: none">
+        <span
+            class="material-icons py-1 text-4xl text-amber-700"
+            (click)="toggleAudio()">
+            {{ isSpinning ? 'pause_circle' : 'play_circle' }}
+        </span>
+    </button>
+</div>
+
+<div class="falling-flowers">
+    <img
+        *ngFor="let flower of flowers"
+        class="flower"
+        [style.left.%]="flower.left"
+        [style.animationDuration]="flower.duration + 's'"
+        [style.animationDelay]="flower.delay + 's'"
+        src="flower.png"
+        alt="flower" />
+    </div>
+
+<div class="bg-[url('/veinstone.webp')] bg-cover pb-4">
+    <div
+        class="relative h-screen w-full bg-cover bg-center"
+        style="background-image: url('/29.jpg')">
+        <div class="absolute top-24 w-full text-(--Soft-White)">
+            <div class="flex flex-col items-center">
+                <!-- <div class="font-(family-name:--Dearly-loved-one) text-[#fff] text-2xl">
+                    We’re Getting Married!
+                </div> -->
+                <div class="font-(family-name:--Hello-honey) text-8xl text-[#fff]">
+                    Triet <span class="text-4xl">❤</span> Yen
+                </div>
+                <div class="text-6xl">28 . 04 . 2026</div>
+                <div class="ml-16 mt-4 font-(family-name:--ovo) text-2xl text-[#fff]">
+                    {{ getDaysLeft() }} days left
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-12 text-(--Primary)">
+        <div class="flex flex-col items-center">
+            <h1 class="mb-4 font-(family-name:--andasia) text-5xl">Save The Date</h1>
+            <div class="text-5xl">11:00 - Thứ 3</div>
+            <div class="shake font-(family-name:--Hello-honey) text-6xl">28 . 04 . 2026</div>
+            <!-- <div class="text-xl text-(--Primary)">
+                {{ countdown.hours | numberPad }} : {{ countdown.minutes | numberPad }} :
+                {{ countdown.seconds | numberPad }}
+            </div> -->
+
+            <div class="flex w-full flex-col items-center font-(family-name:--ovo)">
+                <div class="text-xl tracking-[4px]">April</div>
+                <div class="my-2 flex gap-4">
+                    <div
+                        class="w-[150px] border-t-2 border-b-2 p-[8px] pr-[8px] pl-[16px] text-center tracking-[4px]">
+                        TUESDAY
+                    </div>
+                    <div class="text-4xl">28</div>
+                    <div
+                        class="w-[150px] border-t-2 border-b-2 p-[8px] pr-[8px] pl-[16px] text-center tracking-[4px]">
+                        AT 11:00 AM
+                    </div>
+                </div>
+                <div class="text-xl tracking-[4px]">2026</div>
+            </div>
+        </div>
+
+        <div class="p-4">
+            <ul class="list-none font-bold">
+                <li class="inline-block w-[14%] py-1 text-center">Mo</li>
+                <li class="inline-block w-[14%] py-1 text-center">Tu</li>
+                <li class="inline-block w-[14%] py-1 text-center">We</li>
+                <li class="inline-block w-[14%] py-1 text-center">Th</li>
+                <li class="inline-block w-[14%] py-1 text-center">Fr</li>
+                <li class="inline-block w-[14%] py-1 text-center">Sa</li>
+                <li class="inline-block w-[14%] py-1 text-center">Su</li>
+            </ul>
+
+            <hr />
+
+            <ul class="list-none">
+                <li class="inline-block w-[14%] py-1 text-center">6</li>
+                <li class="inline-block w-[14%] py-1 text-center">7</li>
+                <li class="inline-block w-[14%] py-1 text-center">8</li>
+                <li class="inline-block w-[14%] py-1 text-center">9</li>
+                <li class="inline-block w-[14%] py-1 text-center">10</li>
+                <li class="inline-block w-[14%] py-1 text-center">11</li>
+                <li class="inline-block w-[14%] py-1 text-center">12</li>
+                <li class="inline-block w-[14%] py-1 text-center">13</li>
+                <li class="inline-block w-[14%] py-1 text-center">14</li>
+                <li class="inline-block w-[14%] py-1 text-center">15</li>
+                <li class="inline-block w-[14%] py-1 text-center">16</li>
+                <li class="inline-block w-[14%] py-1 text-center">17</li>
+                <li class="inline-block w-[14%] py-1 text-center">18</li>
+                <li class="inline-block w-[14%] py-1 text-center">19</li>
+                <li class="inline-block w-[14%] py-1 text-center">20</li>
+                <li class="inline-block w-[14%] py-1 text-center">21</li>
+                <li class="inline-block w-[14%] py-1 text-center">22</li>
+                <li class="inline-block w-[14%] py-1 text-center">23</li>
+                <li class="inline-block w-[14%] py-1 text-center">24</li>
+                <li class="inline-block w-[14%] py-1 text-center">25</li>
+                <li class="inline-block w-[14%] py-1 text-center">26</li>
+                <li class="inline-block w-[14%] py-1 text-center">27</li>
+                <li class="inline-block w-[14%] py-1 text-center">
+                    <div
+                        class="m-auto w-[27px] rounded-full bg-black text-center font-bold text-white">
+                        28
+                    </div>
+                </li>
+                <li class="inline-block w-[14%] py-1 text-center">29</li>
+                <li class="inline-block w-[14%] py-1 text-center">30</li>
+                <li class="inline-block w-[14%] py-1 text-center">31</li>
+            </ul>
+        </div>
+
+        <hr class="m-auto my-4 w-2/3 border-2 opacity-30" />
+
+        <div class="text-center font-(family-name:--ovo)">
+            <div class="py-2 text-4xl">Tư Gia</div>
+            <div class="px-4">337 Tổ 12, Ấp Phước Kế, Xã Mỹ Lộc, Long An</div>
+            <div class="my-6 flex justify-center text-2xl">
+                <div
+                    class="flex cursor-pointer items-center justify-center rounded-lg border-2 p-3"
+                    (click)="openMap()">
+                    <span
+                        [ngStyle]="{ 'font-size': '42px' }"
+                        class="material-icons jump">
+                        place
+                    </span>
+                    <span
+                        class="bg-gradient-to-r from-(--Primary) from-30% to-yellow-700 to-90% bg-clip-text text-center font-bold text-transparent">
+                        Location
+                    </span>
+                </div>
+            </div>
+            <iframe
+                class="m-auto"
+                src="https://www.google.com/maps/embed?pb=!1m16!1m11!1m3!1d86.87211062361087!2d106.63388978410484!3d10.594703509358174!2m2!1f0!2f1.382153611658271!3m2!1i1024!2i768!4f50.315498097822406!3m2!1m1!2zMTDCsDM1JzQxLjIiTiAxMDbCsDM4JzAyLjYiRQ!5e1!3m2!1sen!2s!4v1774452460554!5m2!1sen!2s"
+                width="350"
+                height="300"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+    <div class="px-4 text-(--Primary)">
+        <div class="flex flex-col gap-4"></div>
+    </div>
+
+    <section class="my-8 font-(family-name:--ovo)">
+        <hr class="m-auto my-4 w-2/3 border-2 opacity-30" />
+        <div class="mb-4 text-center text-4xl">Albums</div>
+
+        <div class="relative">
+            <div
+                #albumBeach
+                class="flex gap-2 overflow-x-auto overflow-y-hidden scroll-smooth p-2"
+                style="-webkit-overflow-scrolling: touch">
+                <img
+                    *ngFor="let image of optimizedBeachImages; trackBy: trackByImageId"
+                    class="h-64 w-auto flex-shrink-0 cursor-pointer rounded-lg object-cover shadow-md transition-all duration-500 hover:shadow-lg"
+                    [src]="getImageSrc(image)"
+                    [alt]="'Beach wedding photo ' + image.id"
+                    [attr.data-image-id]="image.id"
+                    (click)="openLightbox(image)"
+                    [class.opacity-30]="!image.loaded"
+                    [class.blur-sm]="!image.loaded" />
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div
+                class="shake pointer-events-none absolute top-1/2 right-4 flex -translate-y-1/2 flex-col items-center">
+                <span
+                    class="font-(family-name:--ovo) text-xs font-bold whitespace-nowrap text-(--Primary) opacity-70">
+                    Slide →
+                </span>
+            </div>
+        </div>
+
+        <div class="relative">
+            <div
+                #albumIndoor
+                class="flex gap-2 overflow-x-auto overflow-y-hidden scroll-smooth p-2"
+                style="-webkit-overflow-scrolling: touch">
+                <img
+                    *ngFor="let image of optimizedIndoorImages; trackBy: trackByImageId"
+                    class="h-64 w-auto flex-shrink-0 cursor-pointer rounded-lg object-cover shadow-md transition-all duration-500 hover:shadow-lg"
+                    [src]="getImageSrc(image)"
+                    [alt]="'Indoor wedding photo ' + image.id"
+                    [attr.data-image-id]="image.id"
+                    (click)="openLightbox(image)"
+                    [class.opacity-30]="!image.loaded"
+                    [class.blur-sm]="!image.loaded" />
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div
+                class="shake pointer-events-none absolute top-1/2 right-4 flex -translate-y-1/2 flex-col items-center">
+                <span
+                    class="font-(family-name:--ovo) text-xs font-bold whitespace-nowrap text-(--Primary) opacity-70">
+                    Slide →
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- TODO: Open it later -->
+    <!-- <app-invitation-card></app-invitation-card> -->
+
+    <section class="text-center">
+        <div class="my-8 font-(family-name:--thank-you) text-6xl">Thank you</div>
+        <div class="font-(family-name:--ovo) text-2xl">for being a part of our special day!</div>
+    </section>
+</div>
+
+<!-- Lightbox Modal -->
+@if (showLightbox) {
+    <div
+        class="bg-opacity-90 fixed inset-0 z-50 flex items-center justify-center bg-black"
+        (click)="closeLightbox()">
+        <div
+            class="relative max-h-full max-w-full p-4"
+            (click)="$event.stopPropagation()">
+            <!-- Close button -->
+            <button
+                class="absolute -top-2 -right-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-black shadow-lg hover:bg-gray-200"
+                (click)="closeLightbox()">
+                <span class="material-icons text-lg">close</span>
+            </button>
+
+            <!-- Large image -->
+            @if (selectedImage) {
+                <img
+                    [src]="selectedImage.src"
+                    [alt]="'Wedding photo ' + selectedImage.id"
+                    class="max-h-[90vh] max-w-[90vw] rounded-lg object-contain shadow-2xl"
+                    loading="lazy" />
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,14 @@
+pages:
+  stage: deploy
+  before_script:
+    - npm i -g @angular/cli@19.2.13
+    - npm i
+    - npm ci
+  script:
+    - ng build --output-path public --base-href /triet-yen-wedding/
+    - cp -r dist/triet-yen-wedding/* public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
